@@ -1,35 +1,32 @@
-#ifndef ARRAY_H
-#define ARRAY_H
+#ifndef ARRAYLIST_H
+#define ARRAYLIST_H
 
 #include <string>
+#include "Range.h"
+
 #include <memory>
 
-class Array {
+#include <stdexcept>
+
+class ArrayList {
 	private: 
-		static Array* instance;
         std::string* userArray;
 
         int arraySize;
-        int sizeMod;
         int emptyIndicesLeft;
-		int greatestIndexAccessed;
-		std::string emptyIndexString;
-
-		Array();
+		int elementCount;
+		std::string emptyIndexString = ""; //Change to char | Taking up too much mem relative to it's value as a string.
 
         // Array Functions
-
-        void setArrayInstance(std::string* arrayPtr);
-        std::string* getArrayInstance();
+        void setArray(std::string* arrayPtr);
 
         std::string* createArray(int size);
         void copyArray(std::string* arrayPtr);
 
-        void clearArray(std::string* arrayPtr, int* range);
+        void clearArray(std::string* arrayPtr, Range rangeToClear);
         void deleteArray(std::string* arrayPtr);        
 
         // Size/Memory Functions
-
         void setArraySize(int newSize);
         bool isArrayFull();
 
@@ -37,38 +34,33 @@ class Array {
         void checkMem();
 
         // Index Functions
-
         void setIndex(int index, std::string value);
         
-        void setIndexAccessed(int index);
+        void resetElementCount();
+        void setElementCount(bool increment);
 
         std::string getIndex(int index); 
 
         int findEmptyIndex();
 
-        Array(const Array&) = delete;
-        Array& operator=(const Array&) = delete;
-
 	public:
-		static void* getInstance();
-
-        std::string* getArrayCopy();
+        ArrayList(int size);
 
         std::string getElement(int index);
 
         int getArraySize();
-		
-		void addElement(std::string value);
+        int getElementCount();
+
         void insertElement(int index, std::string value);
 
+		void addElement(std::string value);
         void addIndecies(int numOfIndecies);
 
-        int* createRange(int minValue, int maxValue);
-
+        int findEmpty();
 		void deleteElement(int index);
-		void clearElements(int* range);
+		void clearElements(Range rangeToClear);
 
-        ~Array();
+        ~ArrayList();
 };
 
 #endif

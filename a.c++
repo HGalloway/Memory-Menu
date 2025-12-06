@@ -1,39 +1,33 @@
-#include "Array.h"
-#include "Array.c++"
-
+//#include "MenuEngine.c++"
+#include "TrieNode.c++"
 #include <string>
 #include <iostream>
-
 using namespace std; 
 
+// TODO: structure project inside Menu folder
 int main() {
-    void* voidPtr = Array::getInstance();
-    Array* arrayPtr = static_cast<Array*>(voidPtr);
+    /*MenuEngine* menuInstance = MenuEngine::getInstance();
+    menuInstance->start();
+    menuInstance->
 
-    arrayPtr->addElement("This time,");
-    arrayPtr->insertElement(2, "baby");
-    arrayPtr->insertElement(4, "I'll");
+    delete menuInstance;*/
 
-    arrayPtr->addIndecies(5);
+    string keys[] = { "the", "a", "there",
+                      "answer", "any", "by",
+                      "bye", "their", "hero", "heroplane" }; // TODO: Analyze hero and heroplane insert and deletion to understand how this structure works exactly
+    int n = sizeof(keys) / sizeof(keys[0]);
 
-    arrayPtr->insertElement(5, "be");
-    arrayPtr->insertElement(6, "bulletproof");
+    TrieNode* trie = new TrieNode();
 
-    arrayPtr->insertElement(8, arrayPtr->getElement(6));
+    for (int i = 0; i < n; i++)
+        trie->insertKey(trie, keys[i]);
 
-    showArray(arrayPtr);
+    trie->searchForKey(trie, keys[0]) ? cout << "Yes\n" : cout << "No\n";
 
-    arrayPtr->clearElements(arrayPtr->createRange(0,arrayPtr->getArraySize()));
+    trie->searchForKey(trie, "gay") ? cout << "Yes\n" : cout << "No\n";
 
-    showArray(arrayPtr);
+    trie->deleteKey(trie, keys[9]);
+    trie->searchForKey(trie, keys[8]) ? cout << "Yes\n" : cout << "No\n";
 
     return 0;
-}
-
-void showArray(Array* arrayPtr) {
-    cout << arrayPtr->getArraySize() << endl;
-    for (int i = 0; i <= arrayPtr->getArraySize() - 1; i++) {
-        cout << i << " | ";
-        cout << arrayPtr->getElement(i) << endl;
-    }
 }
