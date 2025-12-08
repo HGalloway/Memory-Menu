@@ -4,6 +4,7 @@
 #include <iostream>
 
 #include <string>
+#include "TrieNode.c++"
 #include <vector>
 #include <map> 
 #include "Queue.c++"
@@ -25,6 +26,7 @@ class MenuIO : public Queue { // May need function to pass instance or payload o
     private:
         static MenuIO* instance;
         std::string inputString;
+        TrieNode* inputTree;
 
         struct interuptFlags {
             bool inputInterupt, outputInterupt, parseInterupt;
@@ -56,9 +58,14 @@ class MenuIO : public Queue { // May need function to pass instance or payload o
         void findDelimiter(char currentChar, int currentPos);
         void pushFinalPair(char currentChar, int currentPos);
         void findStrings(std::string inputString);
-                
+    
+    protected:
+        
+
     public:
         static MenuIO* getInstance(int queueSize);
+
+        TrieNode* getInputTree();
 
         CommandKeywords hashCommandString(std::string command);
         std::string stringToUpper(std::string string);

@@ -141,8 +141,10 @@ void ArrayList::insertElement(int index, std::string value) {
     }
 }
 
-void ArrayList::addElement(std::string value) {
-    insertElement(findEmptyIndex(), value);
+int ArrayList::addElement(std::string value) {
+    int index = findEmptyIndex();
+    insertElement(index, value);
+    return index;
 }
 
 void ArrayList::addIndecies(int numOfIndecies) {

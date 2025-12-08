@@ -53,7 +53,7 @@ class ArrayList {
 
         void insertElement(int index, std::string value);
 
-		void addElement(std::string value);
+		int addElement(std::string value);
         void addIndecies(int numOfIndecies);
 
         int findEmpty();

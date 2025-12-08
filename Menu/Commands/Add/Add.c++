@@ -1,20 +1,33 @@
 #include "Add.h"
 
 Add::Add(ArrayList* list) {
+	inputTree = ioInstance->getInputTree();
 	listInstance = list;
+}
+
+void Add::add(std::string word) {
+	TrieNode* leafNode;
+	int index;
+	index = listInstance->addElement(word);
+	leafNode = inputTree->insertKey(inputTree, word);
+	leafNode->setIndex(leafNode, index);
+}
+
+void Add::checkLast(std::string word) {
+	if (pullLast == true) {
+		add(word);
+		pullLast = false;
+	}
 }
 
 void Add::execute() { 
 	std::string word;
 	int count = ioInstance->getCount(), skippedPosition;
 	try {
-		if (pullLast == true) { // refactor to checkPullLast function
-			listInstance->addElement(lastString);
-			pullLast = false;
-		}
+		checkLast(word);
 		for (int i = 0; i < count; i++) {
 			word = *(ioInstance->pop());
-			listInstance->addElement(word);
+			add(word);
 		}
 	}
 	catch (std::length_error lengthError) {
