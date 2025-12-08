@@ -10,15 +10,12 @@ class TrieNode {
 	public:
 		TrieNode* children[ALPHABET_SIZE];
 		bool isLeaf = false;
-		int arrayIndex = -1;
 
 		TrieNode();
 
-		void setIndex(TrieNode* leaf, int index);
-
-		TrieNode* insertKey(TrieNode* root, const std::string& key);
-		TrieNode* searchForPrefix(TrieNode* root, const std::string& prefix);
-		TrieNode* searchForKey(TrieNode* root, const std::string& key);
+		void insertKey(TrieNode* root, const std::string& key);
+		bool searchForPrefix(TrieNode* root, const std::string& prefix);
+		bool searchForKey(TrieNode* root, const std::string& key);
 		TrieNode* deleteKey(TrieNode* root, const std::string& key, int depth = 0);
 		
 		~TrieNode();

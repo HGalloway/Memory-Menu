@@ -7,11 +7,7 @@ TrieNode::TrieNode() {
 	}
 }
 
-void TrieNode::setIndex(TrieNode* leaf, int index) {
-	leaf->arrayIndex = index;
-}
-
-TrieNode* TrieNode::insertKey(TrieNode* root, const std::string& key) {
+void TrieNode::insertKey(TrieNode* root, const std::string& key) {
 	TrieNode* currentNode = root;
 	for (char c : key) {
 		if (currentNode->children[c - 'a'] == nullptr) {
@@ -21,21 +17,20 @@ TrieNode* TrieNode::insertKey(TrieNode* root, const std::string& key) {
 		currentNode = currentNode->children[c - 'a'];
 	}
 	currentNode->isLeaf = true;
-	return currentNode;
 }
 
-TrieNode* TrieNode::searchForKey(TrieNode* root, const std::string& key) {
+bool TrieNode::searchForKey(TrieNode* root, const std::string& key) {
 	TrieNode* currentNode = root;
 	for (char c : key) {
 		if (currentNode->children[c - 'a'] == nullptr) {
-			return nullptr;
+			return false;
 		}
 		currentNode = currentNode->children[c - 'a'];
 	}
-	return currentNode;
+	return currentNode->isLeaf;
 }
 
-TrieNode* TrieNode::searchForPrefix(TrieNode* root, const std::string& prefix) {
+bool TrieNode::searchForPrefix(TrieNode* root, const std::string& prefix) {
 	return searchForKey(root, prefix);
 }
 

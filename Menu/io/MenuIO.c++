@@ -1,11 +1,8 @@
 #include "MenuIO.h"
 
-#include "TrieNode.h"
-
 MenuIO* MenuIO::instance = nullptr;
 
 MenuIO::MenuIO(int size) : Queue(size) {
-    inputTree = new TrieNode();
     resetPairs();
 }
 
@@ -91,7 +88,6 @@ void MenuIO::findDelimiter(char currentChar, int currentPos) {
                 if (flags.findSpace == true) {
                     lastSpace = currentPos;
                     flags.findSpace = false;
-                    //endDiff = 0?
                     break;
                 }
                 else if (flags.isQuote == false && flags.findSpace == false) {
@@ -144,10 +140,6 @@ MenuIO* MenuIO::getInstance(int queueSize) {
     return instance;
 }
 
-TrieNode* MenuIO::getInputTree() {
-    return inputTree;
-}
-
 CommandKeywords MenuIO::hashCommandString(std::string command) {
     if (command == "ADD") return CommandKeywords::ADD;
     if (command == "INSERT") return CommandKeywords::INSERT;
@@ -179,19 +171,17 @@ std::string MenuIO::getCommandKeyword() {
 }
 
 bool MenuIO::getInterupt(char interuptLetter) {
-    bool interuptValue;
     switch (interuptLetter) {
         case 'i':
-            interuptValue = interupts.inputInterupt;
+            return interupts.inputInterupt;
             break;
         case 'o':
-            interuptValue = interupts.outputInterupt;
+            return interupts.outputInterupt;
             break;
         case 'p':
-            interuptValue = interupts.parseInterupt;
+            return interupts.parseInterupt;
             break;
     }
-    return interuptValue;
 }
 
 void MenuIO::setInterupt(char interuptLetter, bool interuptValue) {
