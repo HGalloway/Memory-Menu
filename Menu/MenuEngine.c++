@@ -11,6 +11,7 @@ MenuEngine::MenuEngine() {
 void MenuEngine::mapFunctions() {
     functionMap["ADD"] = std::make_shared<Add>(arrayList.get());
     functionMap["SHOW"] = std::make_shared<Show>(arrayList.get());
+    functionMap["DELETE"] = std::make_shared<Delete>(arrayList.get());
 }
 
 void MenuEngine::parseCommand() { // TODO: Fix comments
@@ -24,9 +25,11 @@ void MenuEngine::parseCommand() { // TODO: Fix comments
         /*case CommandKeywords::INSERT:
             ioInstance->prompt("Inserting");
             break;*/
-        /*case CommandKeywords::DELETE:
-            ioInstance->prompt("Deleting");
-            break;*/
+        case CommandKeywords::DELETE:
+            if (currentCommand != functionMap["DELETE"]) {
+                currentCommand = functionMap["DELETE"];
+            }
+            break;
         case CommandKeywords::SHOW:
             if (currentCommand != functionMap["SHOW"]) {
                 currentCommand = functionMap["SHOW"];

@@ -13,6 +13,7 @@
 #include "Command.c++"
 #include "Add.c++"
 #include "Show.c++"
+#include "Delete.c++"
 
 
 // #include "Add.c++" add back when implementing functions
