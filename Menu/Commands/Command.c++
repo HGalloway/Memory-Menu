@@ -1,7 +1,7 @@
 #include "Command.h"
 
 Command::Command() {
-	ioInstance = MenuIO::getInstance(0);
+	ioInstance = MenuIO::getInstance();
 }
 
 Command::~Command() = default;

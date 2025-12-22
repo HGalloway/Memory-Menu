@@ -12,7 +12,7 @@ class Add : public Command {
 		bool pullLast;
 		std::string lastString;
 		void add(std::string word);
-		void checkLast(std::string word);
+		void checkLast();
 	public:
 		Add(ArrayList* list);
 		void execute() override;

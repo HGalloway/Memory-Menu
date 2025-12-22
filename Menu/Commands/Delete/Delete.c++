@@ -6,115 +6,157 @@ Delete::Delete(ArrayList* list) {
 }
 
 void Delete::deleteElement(int index) {
-	inputTree->deleteKey(listInstance->getElement(index));
-	listInstance->deleteElement(index);
+	try {
+		if (index >= 0 && index <= (listInstance->getArraySize() - 1)) {
+			inputTree->deleteKey(inputTree, listInstance->getElement(index));
+			listInstance->deleteElement(index);
+		}
+		else {
+			throw std::length_error("");
+		}
+	}
+	catch (std::length_error lengthError) {
+		errorMessage = "Cannot delete at " + std::to_string(index) + " index!: Index out of bounds.";
+		ioInstance->promptError(errorMessage);
+	}
 }
 
-void Delete::getRange(Range* range) {
+bool Delete::validDeletionRange(Range* deletionRange) {
+	if (deletionRange->getStart() < 1) {
+		return false;
+	}
+	else if (deletionRange->getEnd() > listInstance->getArraySize()) {
+		return false;
+	}
+	return true;
+}
+
+Range* Delete::setDeletionRange(int first, int last) {
+	Range* newRange;
 	if (first < last) {
-		range.setRange(first, last);
+		newRange->setRange(first, last);
 	}
 	else {
-		range.setRange(last, first);
+		newRange->setRange(last, first);
 	}
-}
-
-int Delete::getFirst(int hyphenIndex, char currentChar) {
-	int first;
-	for (int n = 0; n <= hyphenIndex - 1; n++) {
-		if (n > 1) {
-			first = first + ((int)(currentChar)*pow(10, n));
-			continue;
-		}
-		first = first + (int)(currentChar);
-	}
-	return first;
-}
-
-int Delete::getLast(int lastIndex, char currentChar) {
-	int last;
-	for (int n = hyphenPos + 1; n <= lastIndex - 1; n++) {
-		if (n == stringLength - 1) {
-			last = last + (int)(currentChar);
-			continue;
-		}
-		last = last + ((int)(currentChar)*pow(10, n));
-	}
-	return last;
-}
-
-Range Delete::getRange(std::string* currentString) {
-	Range newRange;
-	char currentChar;
-	int first, last, stringLength = currentString->length();
-	for (int stringIndex = 0; stringIndex <= stringLength - 1; stringIndex++) {
-		currentChar = currentString->at(stringIndex);
-		if (std::isalpha(currentChar)) {
-			ioInstance->promptError("Cannot delete range | Letter in range!: " + currentString); //Would be great if we could put a little ^ under where the range went wrong
-			break;
-		}
-		if (currentChar == '-') {
-			first = getFirst(stringIndex, currentChar);
-			continue;
-		}
-		if (stringIndex == stringLength - 1) {
-			last = getLast(stringLength, currentChar);
-			continue;
-		}		
-	}
-	setRange(&newRange);
 	return newRange;
 }
 
-void Delete::deleteByRange(std::string range) {
-	Range pair = getRange(range);
-	for (int rangeIndex = pair.getStart(); rangeIndex <= pair.getEnd(); rangeIndex++) {
-		deleteElement(rangeIndex);
+int Delete::getIndexValue(Range range, std::string* inputString) {
+	std::string indexString;
+	int start = range.getStart(), end = range.getEnd();
+	for (int n = start; n <= end; n++) {
+		indexString = indexString + (*inputString)[n];
 	}
+	return std::stoi(indexString);
 }
 
-void Delete::deleteByIndex(int index) {
-	deleteElement(index);
+Range* Delete::getRange(std::string* indexString, int hyphenPos) {
+	Range indexPair;
+	int first, last, firstPos, lastPos;
+	int* changeValue;
+	for (int i = 0; i <= 1; i++) {
+		if (i == 0) {
+			firstPos = 0;
+			lastPos = hyphenPos - 1;
+			changeValue = &first;
+		}
+		else {
+			firstPos = hyphenPos + 1;
+			lastPos = indexString->length();
+			changeValue = &last;
+		}
+		
+		indexPair.setRange(firstPos, lastPos);
+		*changeValue = getIndexValue(indexPair, indexString);
+	}
+	return setDeletionRange(first,last);
 }
+
+void Delete::deleteByRange(std::string* range, int hyphenPos) {
+	Range* pair = getRange(range, hyphenPos);
+	if (validDeletionRange(pair) == true) {
+		for (int rangeIndex = pair->getStart(); rangeIndex <= pair->getEnd(); rangeIndex++) {
+			/*rangeIndex = (rangeIndex > 1) ? rangeIndex - 1 : rangeIndex;*/
+			deleteElement(rangeIndex - 1);
+		}
+	}
+	else {
+		errorMessage = "Cannot delete between " + std::to_string(pair->getStart()) + " & " + std::to_string(pair->getEnd()) + "!: Index out of bounds.";
+		ioInstance->promptError(errorMessage);
+	}
+
+}
+
+void Delete::deleteByIndex(std::string* indexString) {
+	int index = std::stoi((*indexString));
+	// if index is >= 1 && index is <= listInstance->getArraySize() - 1
+	deleteElement(index - 1);
+}
+
+int Delete::getHyphen(std::string* indexString) {
+	char currentChar;
+	int indexStrLength = indexString->length() - 1;
+	for (int i = 0; i <= indexStrLength; i++) {
+		currentChar = (*indexString)[i];
+		if (std::isdigit(currentChar)) {
+			continue;
+		}
+		if (currentChar == '-') {
+			if (i > 0 && i < indexStrLength) {
+				return i;
+			}
+			else {
+				return -1;
+			}
+		}
+		else if (std::isalpha(currentChar) || inputTree->isSymbol(currentChar)) { //or isSymbol | maybe implement with getSymbolPosition in trie
+			return -1;
+		}
+	}
+	return 0;
+}
+
 
 void Delete::deleteByWord(std::string* word) {
-	TrieNode* currentLeaf = inputTree->searchForKey(inputTree, word);
-	if (currentLeaf->isLeaf == true) {
+	TrieNode* currentLeaf = inputTree->searchForKey(inputTree, *(word));
+	if (currentLeaf != nullptr && currentLeaf->isLeaf == true) {
 		deleteElement(currentLeaf->arrayIndex);
 	}
 	else {
-		ioInstance->promptError("Word/Sentence not found!: " + word);
+		errorMessage = "Word/Sentence not found!: " + *(word);
+		ioInstance->promptError(errorMessage);
 	}
 }
 
-// Do we want to allow delete through indexing or through specific reference?
-// delete 1 | delete 4-6
-// delete gay and cringe
 void Delete::execute() {
 	std::string* currentString;
 	char currentChar;
 	int inputCount = ioInstance->getCount();
-	for (int queueIndex = 0; queueIndex <= inputCount; queueIndex++) {
-		currentString = ioInstance->pop(queueIndex);
-		currentChar = currentString->at(0);
-		if (std::isalpha(currentChar)) {
-			deleteByWord(currentString);
-			continue;
-		}
-		else if (std::isdigit(currentChar)) { // Position above alpha incase byrange fails and they actually passed in a word that starts with a number
-			if (currentString->length() > 1) {
-				deleteByRange(currentString);
-				continue;
-			}
-			else {
-				deleteByIndex((int)currentString);
-				continue;
+	if (inputCount > 0) {
+		for (int queueIndex = 0; queueIndex < inputCount; queueIndex++) {
+			currentString = ioInstance->pop();
+			currentChar = currentString->at(0);
+
+			int hyphenPos = getHyphen(currentString);
+			switch (hyphenPos) {
+				case -1:
+					deleteByWord(currentString);
+					break;
+				case 0:
+					deleteByIndex(currentString);
+					break;
+				default:
+					deleteByRange(currentString, hyphenPos);
 			}
 		}
 	}
+	else {
+		ioInstance->promptError("Please provide a position, a range of positions, or an element!");
+		help();
+	}
 }
 
-// TODO: Implement help function after command implmentation and output revamp.
 void Delete::help() {
 
 }

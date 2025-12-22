@@ -13,18 +13,18 @@ void Add::add(std::string word) {
 	leafNode->setIndex(leafNode, index);
 }
 
-void Add::checkLast(std::string word) {
+void Add::checkLast() {
 	if (pullLast == true) {
-		add(word);
+		add(lastString);
 		pullLast = false;
 	}
 }
 
 void Add::execute() { 
 	std::string word;
-	int count = ioInstance->getCount(), skippedPosition;
+	int count = ioInstance->getCount();
 	try {
-		checkLast(word);
+		checkLast();
 		for (int i = 0; i < count; i++) {
 			word = *(ioInstance->pop());
 			add(word);

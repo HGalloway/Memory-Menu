@@ -4,62 +4,67 @@ MenuEngine* MenuEngine::instance = nullptr;
 
 MenuEngine::MenuEngine() {
     arrayList = std::make_shared<ArrayList>(10);
-    ioInstance = MenuIO::getInstance(10);
+    ioInstance = MenuIO::getInstance();
     mapFunctions();
 }
 
 void MenuEngine::mapFunctions() {
     functionMap["ADD"] = std::make_shared<Add>(arrayList.get());
-    functionMap["SHOW"] = std::make_shared<Show>(arrayList.get());
     functionMap["DELETE"] = std::make_shared<Delete>(arrayList.get());
+    functionMap["SHOW"] = std::make_shared<Show>(arrayList.get());
+    functionMap["CLEAR"] = std::make_shared<Clear>(arrayList.get());
 }
 
-void MenuEngine::parseCommand() { // TODO: Fix comments
-    command = ioInstance->getCommandKeyword();
-    switch (ioInstance->hashCommandString(command)) { // Hash inside get command
+void MenuEngine::executeCommand() {
+    if (skipExecution != true) {
+        currentCommand.get()->execute();
+    }
+    else {
+        skipExecution = false;
+    }
+}
+
+void MenuEngine::setCurrentCommand(std::string command) {
+    if (currentCommand != functionMap[command]) {
+        currentCommand = functionMap[command];
+    }
+}
+
+void MenuEngine::parseCommand() { // TODO: Add Save & Load functions
+    switch (ioInstance->getCommandKeyword()) { 
         case CommandKeywords::ADD:
-            if (currentCommand != functionMap["ADD"]) {
-                currentCommand = functionMap["ADD"];
-            }
+            setCurrentCommand("ADD");
             break;
         /*case CommandKeywords::INSERT:
             ioInstance->prompt("Inserting");
             break;*/
         case CommandKeywords::DELETE:
-            if (currentCommand != functionMap["DELETE"]) {
-                currentCommand = functionMap["DELETE"];
-            }
+            setCurrentCommand("DELETE");
             break;
         case CommandKeywords::SHOW:
-            if (currentCommand != functionMap["SHOW"]) {
-                currentCommand = functionMap["SHOW"];
-            }
+            setCurrentCommand("SHOW");
             break;
         /*case CommandKeywords::COUNT:
             ioInstance->prompt("Counting");
             break;*/
-        /*case CommandKeywords::CLEAR:
-            ioInstance->prompt("Clearing");
-            break;*/
+        case CommandKeywords::CLEAR:
+            setCurrentCommand("CLEAR");
+            break;
         case CommandKeywords::UNKNOWN:
-            unknownCommand = true;
+            skipExecution = true;
             ioInstance->promptError("No command found. Please try again.");
             break;
         case CommandKeywords::ERROR:
-            unknownCommand = true;
+            skipExecution = true;
+            // TODO : Implement and error class and allow for reading queue as error message
             break;
     }
-    if (unknownCommand != true) {
-        currentCommand.get()->execute();
-    }
-    else {
-        unknownCommand = false;
-    }
+    executeCommand();
 }
 
 void MenuEngine::input() {
     ioInstance->getInput();
-    ioInstance->parseInput(); // Final pair not trimming properly | trace for insight
+    ioInstance->parseInput();
     parseCommand();
     ioInstance->clearInput();
 }

@@ -1,7 +1,7 @@
 #include "ArrayList.h"
 
 // Array Functions
-
+// TODO?: empty strings in array should be nullptr
 void ArrayList::setArray(std::string* arrayPtr) {
     userArray = arrayPtr;
 }
@@ -32,24 +32,8 @@ void ArrayList::deleteArray(std::string* arrayPtr) {
 // Size/Memory Functions
 
 void ArrayList::setArraySize(int newSize) {
-    emptyIndicesLeft = (newSize - arraySize) + emptyIndicesLeft;
     arraySize = newSize;
 }
-
-//bool ArrayList::isArrayFull() { // Works but this is shitty, we could probably implement a better search algorithm here
-//    int half = arraySize / 2
-//    for (int i = half; i < arraySize - 1; ++i) {
-//        if (*(userArray + i) == emptyIndexString) {
-//            return false;
-//        }
-//    }
-//    for (int i = half; i > 0; --i) {
-//        if (*(userArray + i) == emptyIndexString) {
-//            return false;
-//        }
-//    }
-//    return true;
-//}
 
 void ArrayList::allocateMoreMem(int newSize) {
     std::string* newArray = createArray(newSize);
@@ -73,11 +57,9 @@ void ArrayList::checkMem() {
 // Index Functions
 
 void ArrayList::setIndex(int index, std::string value) {
-    checkMem();
-
-    if (*(userArray + index) == emptyIndexString) { 
-        --emptyIndicesLeft;
-    } 
+    if (value != emptyIndexString) {
+        checkMem();
+    }
     
     userArray[index] = value;
 }
@@ -105,7 +87,7 @@ int ArrayList::findEmptyIndex() {
             return i;
         }
     }
-    return -1;
+    throw std::length_error("ArrayList out of space");
 }
 
 // Public Functions
@@ -114,8 +96,7 @@ int ArrayList::findEmptyIndex() {
 ArrayList::ArrayList(int size) {
     setArray(nullptr);
 
-    arraySize = size;
-    emptyIndicesLeft = arraySize;
+    setArraySize(size);
     resetElementCount();
 
     setArray(createArray(arraySize));
@@ -136,7 +117,8 @@ int ArrayList::getElementCount() {
 
 void ArrayList::insertElement(int index, std::string value) {
     if (!(index > arraySize)) {
-        setIndex(index, value);
+        // Maybe checkMem here? 
+        setIndex(index, value); //Keeps this single function
         setElementCount(true);
     }
 }

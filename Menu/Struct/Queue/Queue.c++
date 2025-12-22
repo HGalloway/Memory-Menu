@@ -47,14 +47,14 @@ std::string* Queue::pop() {
     return &poppedString;
 }
 
-std::string* Queue::get() {
-    try {
-        return queueArray;
-    }
-    catch (std::exception getExcept) {
-        throw getExcept;
-    }
-}
+//std::string* Queue::get() {
+//    try {
+//        return queueArray;
+//    }
+//    catch (std::exception getExcept) {
+//        throw getExcept;
+//    }
+//}
 
 std::string* Queue::get(int index) {
     try {

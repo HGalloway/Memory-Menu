@@ -11,6 +11,7 @@ class Command {
 	public:
 		Command();
 		virtual void execute() = 0;
+		// TODO: Implement help function after command implmentation.
 		virtual void help() = 0;
 		virtual ~Command();
 		

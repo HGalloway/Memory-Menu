@@ -4,6 +4,8 @@
 #include "Command.h"
 
 class Show : public Command {
+	private:
+		void updateLineSize(int* lineSize);
 	public:
 		Show(ArrayList* list);
 		void execute() override;

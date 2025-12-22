@@ -10,18 +10,17 @@
 class Delete : public Command {
 	private:
 		TrieNode* inputTree;
+		std::string errorMessage;
 
-		/*int matchString();
-		void deleteByElement();*/
 		void deleteElement(int index);
-		void setRange(Range* range);
-		int getFirst(int hyphenIndex, char currentChar);
-		int getLast(int lastIndex, char currentChar);
-		Range getRange(std::string* currentString);
-		void deleteByRange();
-		void deleteByIndex(int index);
+		bool validDeletionRange(Range* deletionRange);
+		Range* setDeletionRange(int first, int last);
+		int getIndexValue(Range range, std::string* indexString);
+		Range* getRange(std::string* indexString, int hyphenPos);
+		void deleteByRange(std::string* range, int hyphenPos);
+		void deleteByIndex(std::string* indexString);
+		int getHyphen(std::string* indexString);
 		void deleteByWord(std::string* word);
-		bool deleteByIndexOrElement();
 		
 	public:
 		Delete(ArrayList* list);

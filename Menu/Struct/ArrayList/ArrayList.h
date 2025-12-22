@@ -2,7 +2,7 @@
 #define ARRAYLIST_H
 
 #include <string>
-#include "Range.h"
+#include "Range.c++"
 
 #include <memory>
 
@@ -13,9 +13,8 @@ class ArrayList {
         std::string* userArray;
 
         int arraySize;
-        int emptyIndicesLeft;
 		int elementCount;
-		std::string emptyIndexString = ""; //Change to char | Taking up too much mem relative to it's value as a string.
+		std::string emptyIndexString = ""; // UPDATE: empty array positions should be nullptr | Change to char | Taking up too much mem relative to it's value as a string.
 
         // Array Functions
         void setArray(std::string* arrayPtr);

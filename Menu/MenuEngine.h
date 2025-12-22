@@ -12,11 +12,9 @@
 
 #include "Command.c++"
 #include "Add.c++"
-#include "Show.c++"
 #include "Delete.c++"
-
-
-// #include "Add.c++" add back when implementing functions
+#include "Show.c++"
+#include "Clear.c++"
 
 // TODO:
 //  implement functions
@@ -35,12 +33,13 @@ class MenuEngine {
 
         void mapFunctions();
 
-        std::string command;
         std::shared_ptr<Command> currentCommand;
-        bool unknownCommand = false; //Might be better as skipExecution
+        bool skipExecution = false; 
+        void executeCommand();
         void parseCommand();
 
         void executeFunction();
+        void setCurrentCommand(std::string command);
 
         void input();
 
